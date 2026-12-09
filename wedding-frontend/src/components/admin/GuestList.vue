@@ -213,7 +213,7 @@ const getStatusClass = (status) => {
 const getInvitationLink = (guest) => {
   const url = new URL(
     `${import.meta.env.BASE_URL}invite/${encodeURIComponent(guest.slug)}`,
-    window.location.origin,
+    import.meta.env.VITE_PUBLIC_SITE_URL?.trim() || window.location.origin,
   )
   url.hash = guest.publicToken
   return url.href
