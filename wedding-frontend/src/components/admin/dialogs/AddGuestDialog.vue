@@ -205,7 +205,7 @@ const saveGuest = () => {
         />
 
         <span class="break-all text-xs text-wedding-text" dir="ltr">
-          /invite/{{ guest.slug }}
+          {{ $t('admin.guests.shareAfterSave') }}
         </span>
       </div>
     </form>

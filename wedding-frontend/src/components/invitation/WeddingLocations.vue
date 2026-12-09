@@ -1,9 +1,9 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import LocationCard from '@/components/common/LocationCard.vue'
-import wedding from '@/data/wedding.json'
+const wedding = inject('invitationSettings')
 
 const { t, locale } = useI18n()
 
@@ -16,9 +16,9 @@ const dateLocale = computed(() => {
 })
 
 // Format the wedding date
-const formattedDate = computed(() => {
+const formatDate = (localDate) => {
   const date = new Date(
-    `${wedding.weddingDate.date}T00:00:00Z`,
+    `${localDate}T00:00:00Z`,
   )
 
   return new Intl.DateTimeFormat(dateLocale.value, {
@@ -28,7 +28,7 @@ const formattedDate = computed(() => {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(date)
-})
+}
 
 // Format time from 18:00 to 6:00 PM
 const formatTime = (time) => {
@@ -51,12 +51,12 @@ const getMapUrl = (location) => {
 
 // Prepare location data
 const locations = computed(() => {
-  return wedding.locations.map((location) => ({
+  return wedding.locations.filter((location) => location.enabled !== false).map((location) => ({
     id: location.id,
     title: t(`locations.${location.id}.title`),
     name: t(`locations.${location.id}.name`),
     address: t(`locations.${location.id}.address`),
-    date: formattedDate.value,
+    date: formatDate(location.date || wedding.weddingDate.date),
     time: formatTime(location.time),
     icon: location.icon,
     mapUrl: getMapUrl(location.mapQuery),

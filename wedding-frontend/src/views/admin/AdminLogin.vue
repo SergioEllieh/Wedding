@@ -15,7 +15,7 @@ import { authService } from '@/services/authService'
 const router = useRouter()
 const { t } = useI18n()
 
-const username = ref('')
+const email = ref('')
 const password = ref('')
 const loading = ref(false)
 const error = ref('')
@@ -26,7 +26,7 @@ const login = async () => {
 
   try {
     await authService.login({
-      username: username.value.trim(),
+      email: email.value.trim(),
       password: password.value,
     })
 
@@ -78,16 +78,17 @@ const login = async () => {
             {{ error }}
           </Message>
 
-          <!-- USERNAME -->
+          <!-- EMAIL -->
           <div class="flex flex-col gap-2">
-            <label for="username" class="text-sm font-medium">
-              {{ t('admin.login.username') }}
+            <label for="email" class="text-sm font-medium">
+              {{ t('admin.login.email') }}
             </label>
 
             <InputText
-              id="username"
-              v-model="username"
-              :placeholder="t('admin.login.usernamePlaceholder')"
+              id="email"
+              v-model="email"
+              type="email"
+              :placeholder="t('admin.login.emailPlaceholder')"
               autocomplete="username"
               required
               fluid
@@ -118,7 +119,7 @@ const login = async () => {
             icon="pi pi-sign-in"
             :label="t('admin.login.submit')"
             :loading="loading"
-            :disabled="!username.trim() || !password"
+            :disabled="!email.trim() || !password"
             class="w-full"
           />
 

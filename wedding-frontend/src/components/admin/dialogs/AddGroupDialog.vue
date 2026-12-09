@@ -123,7 +123,7 @@ const isValid = computed(() => {
     return false
   }
 
-  if (group.value.members.length < 2) {
+  if (group.value.members.length < (isEditing.value ? 1 : 2)) {
     return false
   }
 
@@ -248,7 +248,7 @@ const saveGroup = () => {
         />
 
         <span class="break-all text-xs text-wedding-text" dir="ltr">
-          /invite/{{ group.slug }}
+          {{ $t('admin.guests.shareAfterSave') }}
         </span>
       </div>
 

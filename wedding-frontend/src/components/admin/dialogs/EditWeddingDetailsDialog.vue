@@ -8,6 +8,7 @@ import SelectButton from 'primevue/selectbutton'
 import wedding from '@/data/wedding.json'
 import en from '@/i18n/locales/en.json'
 import ar from '@/i18n/locales/ar.json'
+import { weddingService } from '@/services/weddingService'
 
 import EditVerse from '../editors/EditVerse.vue'
 import EditInvitation from '../editors/EditInvitationSection.vue'
@@ -20,7 +21,9 @@ import EditRSVP from '../editors/EditRSVP.vue'
 import EditFooter from '../editors/EditFooter.vue'
 
 const visible = defineModel('visible', { type: Boolean, default: false })
-const emit = defineEmits(['save'])
+const props = defineProps({ weddingId: { type: String, required: true } })
+const busy = ref(false)
+const error = ref('')
 const { t } = useI18n()
 const editors = {
   verse: EditVerse,
@@ -43,7 +46,6 @@ function defaults() {
   settings.visibility.gifts = settings.gift.enabled
   settings.visibility.rsvp = settings.rsvp.enabled
   settings.invitation = { layout: 'personalized', ...settings.invitation }
-  settings.gift = { brideNumber: '', groomNumber: '', ...settings.gift }
   settings.locations = settings.locations.map((item) => ({
     enabled: true,
     date: settings.weddingDate.date,
@@ -114,15 +116,50 @@ function reset() {
   if (setting) draft.value.settings[setting] = clone(original.settings[setting])
   draft.value.settings.visibility[key] = original.settings.visibility[key]
 }
-function save() {
+async function save() {
+  if (busy.value) return
+  busy.value = true
+  error.value = ''
   draft.value.settings.gift.enabled = draft.value.settings.visibility.gifts
   draft.value.settings.rsvp.enabled = draft.value.settings.visibility.rsvp
-  saved.value = clone(draft.value)
-  emit('save', clone(saved.value))
-  section.value = ''
+  try {
+    const payload = clone(draft.value)
+    await weddingService.saveDetails(props.weddingId, payload)
+    saved.value = payload
+    section.value = ''
+  } catch {
+    error.value = 'Unable to save wedding details. Check the date and try again.'
+  } finally {
+    busy.value = false
+  }
 }
-watch(visible, (value) => {
-  if (value) back()
+watch(visible, async (value, _, onCleanup) => {
+  if (!value) return
+  let current = true
+  onCleanup(() => { current = false })
+  busy.value = true
+  error.value = ''
+  try {
+    const site = await weddingService.load()
+    if (!current) return
+    const initial = defaults()
+    Object.assign(initial.settings, site.settings)
+    if (site.date) initial.settings.weddingDate.date = site.date
+    if (site.rsvpEnabled !== undefined) {
+      initial.settings.rsvp.enabled = site.rsvpEnabled
+      initial.settings.visibility.rsvp = site.rsvpEnabled
+      initial.settings.rsvp.deadline = site.rsvpDeadline
+        ? new Intl.DateTimeFormat('sv-SE', { timeZone: site.timezone }).format(new Date(site.rsvpDeadline))
+        : ''
+    }
+    for (const lang of ['en', 'ar']) Object.assign(initial.texts[lang], site.texts[lang])
+    saved.value = initial
+    back()
+  } catch {
+    if (current) error.value = 'Unable to load wedding details. Reopen the editor to retry.'
+  } finally {
+    if (current) busy.value = false
+  }
 })
 </script>
 <template>
@@ -133,13 +170,15 @@ watch(visible, (value) => {
     class="w-[95vw] max-w-2xl"
     :header="t('admin.weddingEditor.' + (section || 'title'))"
   >
-    <p class="mb-4 text-sm opacity-70">{{ t('admin.weddingEditor.draft') }}</p>
+    <p v-if="error" role="alert" class="mb-4 text-red-700">{{ error }}</p>
     <div v-if="!section" class="grid gap-3 sm:grid-cols-2">
       <Button
         v-for="key in Object.keys(editors)"
         :key="key"
         outlined
         :label="t('admin.weddingEditor.' + key)"
+        :disabled="busy || Boolean(error)"
+        class="rounded-lg! border-wedding-gold! font-body text-sm! text-wedding-dark-gold! hover:bg-paper!"
         @click="open(key)"
       />
     </div>
@@ -149,10 +188,21 @@ watch(visible, (value) => {
     </div>
     <template #footer>
       <div v-if="section" class="flex w-full flex-wrap justify-between gap-2">
-        <Button severity="danger" outlined :label="t('admin.weddingEditor.reset')" @click="reset" />
+        <Button severity="danger" outlined class="rounded-lg! font-body text-sm!" :label="t('admin.weddingEditor.reset')" @click="reset" />
         <div class="flex gap-2">
-          <Button text :label="t('admin.weddingEditor.back')" @click="back" />
-          <Button icon="pi pi-save" :label="t('admin.weddingEditor.save')" @click="save" />
+          <Button
+            outlined
+            class="rounded-lg! border-wedding-gold! font-body text-sm! text-wedding-dark-gold! hover:bg-paper!"
+            :label="t('admin.weddingEditor.back')"
+            @click="back"
+          />
+          <Button
+            icon="pi pi-save"
+            class="rounded-lg! border-wedding-gold! bg-wedding-gold! font-body text-sm! text-stone-900! hover:bg-wedding-ivory!"
+            :loading="busy"
+            :label="t('admin.weddingEditor.save')"
+            @click="save"
+          />
         </div>
       </div>
     </template>

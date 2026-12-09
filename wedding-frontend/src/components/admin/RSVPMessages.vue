@@ -7,8 +7,7 @@ import Column from 'primevue/column'
 import Tag from 'primevue/tag'
 import Paginator from 'primevue/paginator'
 
-import guestInvitations from '@/data/guests.json'
-import rsvpMessages from '@/data/rsvpMessages.json'
+defineProps({ messages: { type: Array, required: true } })
 
 const { t } = useI18n()
 
@@ -25,24 +24,6 @@ const pageReportTemplate = computed(() => {
   })
 })
 
-// Combine RSVP messages with guest invitations
-const messages = computed(() => {
-  return rsvpMessages.map((rsvp) => {
-    const invitation = guestInvitations.find((guest) => guest.id === rsvp.invitationId)
-
-    return {
-      id: rsvp.id,
-      name: invitation?.name || t('admin.messages.unknownGuest'),
-      attending: invitation?.members.some((member) => member.status === 'confirmed') || false,
-      message: rsvp.message,
-    }
-  })
-})
-
-// Paginated messages
-const paginatedMessages = computed(() => {
-  return messages.value.slice(first.value, first.value + rows.value)
-})
 </script>
 
 <template>
@@ -61,7 +42,7 @@ const paginatedMessages = computed(() => {
     <!-- RSVP messages table -->
     <div class="overflow-hidden rounded-xl border border-brass-light">
       <DataTable
-        :value="paginatedMessages"
+      :value="messages.slice(first, first + rows)"
         data-key="id"
         scrollable
         class="w-full font-body text-sm"

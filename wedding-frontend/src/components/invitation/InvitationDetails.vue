@@ -1,29 +1,6 @@
 <script setup>
 defineProps({
-  groomName: {
-    type: String,
-    required: true,
-  },
-  brideName: {
-    type: String,
-    required: true,
-  },
-  groomParents: {
-    type: String,
-    required: true,
-  },
-  brideParents: {
-    type: String,
-    required: true,
-  },
-  groomFamily: {
-    type: String,
-    required: true,
-  },
-  brideFamily: {
-    type: String,
-    required: true,
-  },
+  showVerse: { type: Boolean, default: true },
 })
 </script>
 
@@ -44,6 +21,7 @@ defineProps({
 
     <!-- Bible verse -->
     <div
+      v-if="showVerse"
       dir="rtl"
       lang="ar"
       class="font-arabic text-xl leading-relaxed text-wedding-text sm:text-2xl"
@@ -104,7 +82,10 @@ defineProps({
 
     <!-- Wedding announcement -->
     <p class="mt-6 font-body text-sm leading-relaxed text-wedding-text sm:mt-8 sm:text-lg">
-      {{ $t('invitation.announcement') }}
+      {{ $te('invitation.inviteLine') ? $t('invitation.inviteLine') : $t('invitation.announcement') }}
+    </p>
+    <p v-if="$te('invitation.celebrationLine') && $t('invitation.celebrationLine')" class="mt-2">
+      {{ $t('invitation.celebrationLine') }}
     </p>
 
     <p class="mt-4 font-heading text-sm uppercase tracking-[0.3em] text-wedding-gold sm:text-base">

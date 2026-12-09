@@ -31,10 +31,10 @@ const fields = [
     <label class="flex items-center justify-between gap-3"
       >{{ $t('admin.weddingEditor.show') }}<ToggleSwitch v-model="model.settings.visibility.gifts"
     /></label>
-    <label v-for="key in ['brideNumber', 'groomNumber']" :key="key" class="flex flex-col gap-2"
-      >{{ $t('admin.weddingEditor.' + key)
-      }}<InputText v-model="model.settings.gift[key]" dir="ltr"
-    /></label>
+    <label class="flex flex-col gap-2">
+      {{ $t('admin.weddingEditor.whishNumber') }}
+      <InputText v-model="model.settings.gift.whishNumber" type="tel" dir="ltr" />
+    </label>
     <EditorFields v-model="model.text" :fields="fields" />
   </div>
 </template>

@@ -11,6 +11,7 @@ import ImageCropper from '../editors/ImageCropper.vue'
 
 import wedding from '@/data/wedding.json'
 import { getImage } from '@/utils/mediaHelper'
+import { weddingService } from '@/services/weddingService'
 
 const { t } = useI18n()
 
@@ -19,7 +20,10 @@ const visible = defineModel('visible', {
   default: false,
 })
 
-const emit = defineEmits(['save'])
+const props = defineProps({ weddingId: { type: String, required: true } })
+const busy = ref(false)
+const ready = ref(false)
+const error = ref('')
 
 // INITIAL WEBSITE IMAGES
 const createImages = () => [
@@ -101,23 +105,58 @@ const resetImage = () => {
   }
 }
 
-const saveImages = () => {
-  savedImages.value = images.value.map((item) => ({ ...item }))
-
-  emit(
-    'save',
-    savedImages.value.map((item) => ({ ...item })),
-  )
-
-  visible.value = false
+const saveImages = async () => {
+  if (busy.value || !ready.value) return
+  busy.value = true
+  error.value = ''
+  try {
+    const defaults = createImages()
+    const changed = images.value.filter((item, index) => item.src !== savedImages.value[index]?.src)
+    const patch = {}
+    for (const item of changed) {
+      if (item.src === defaults.find((original) => original.id === item.id)?.src) {
+        patch[item.id] = 'bundled'
+      } else if (!item.src) {
+        patch[item.id] = null
+      } else {
+        const blob = await (await fetch(item.src)).blob()
+        patch[item.id] = await weddingService.upload(props.weddingId, blob)
+      }
+    }
+    if (changed.length) await weddingService.saveMedia(props.weddingId, patch)
+    visible.value = false
+  } catch {
+    error.value = 'Unable to save images. Check the file type and size, then retry.'
+  } finally {
+    busy.value = false
+  }
 }
 
-watch(visible, (value) => {
+watch(visible, async (value, _, onCleanup) => {
   editing.value = false
-
-  if (value) {
+  if (!value) return
+  let current = true
+  onCleanup(() => { current = false })
+  ready.value = false
+  busy.value = true
+  error.value = ''
+  images.value = []
+  try {
+    const { media } = await weddingService.load()
+    if (!current) return
+    savedImages.value = createImages().map((item) => ({
+      ...item,
+      src: !Object.hasOwn(media, item.id) || media[item.id] === 'bundled'
+        ? item.src
+        : media[item.id] ? weddingService.mediaUrl(media[item.id]) : null,
+    }))
     images.value = savedImages.value.map((item) => ({ ...item }))
     activeId.value = images.value[0]?.id
+    ready.value = true
+  } catch {
+    if (current) error.value = 'Unable to load images. Reopen the editor to retry.'
+  } finally {
+    if (current) busy.value = false
   }
 })
 
@@ -138,6 +177,7 @@ const responsiveOptions = [
   >
     <div class="flex flex-col gap-5">
       <!-- IMAGE CAROUSEL -->
+      <p v-if="error" role="alert" class="text-red-700">{{ error }}</p>
       <Carousel
         :value="images"
         :num-visible="5"
@@ -260,7 +300,8 @@ const responsiveOptions = [
       <Button
         icon="pi pi-save"
         :label="t('admin.images.save')"
-        :disabled="editing"
+        :disabled="editing || !ready"
+        :loading="busy"
         @click="saveImages"
       />
     </template>

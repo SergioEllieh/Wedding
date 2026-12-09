@@ -1,14 +1,14 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Timeline from 'primevue/timeline'
 import Image from 'primevue/image'
 
-import wedding from '@/data/wedding.json'
 
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import { getImage } from '@/utils/mediaHelper'
+const wedding = inject('invitationSettings')
+const imageFor = inject('invitationImage')
 
 const { t, locale } = useI18n()
 const { revealedIndex, registerElement } = useScrollReveal()
@@ -25,14 +25,14 @@ const formatDate = (date) => {
 
 // Prepare story milestones
 const story = computed(() => {
-  return [...wedding.story]
+  return wedding.story.filter((item) => item.enabled !== false)
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((item, index) => ({
       ...item,
       index,
       title: t(`story.${item.id}`),
       formattedDate: formatDate(item.date),
-      imageSrc: getImage(`story/${item.image}`),
+      imageSrc: imageFor(`story.${item.id}`, `story/${item.image}`),
     }))
 })
 

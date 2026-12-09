@@ -1,9 +1,8 @@
 <script setup>
 import Card from 'primevue/card'
+import { inject } from 'vue'
 
-import wedding from '@/data/wedding.json'
-
-const gift = wedding.gift
+const { gift } = inject('invitationSettings')
 </script>
 
 <template>
@@ -23,6 +22,7 @@ const gift = wedding.gift
 
     <!-- Whish Money card -->
     <Card
+      v-if="gift.whishNumber?.trim()"
       unstyled
       class="relative mx-auto mt-16 w-full max-w-md rounded-2xl border-[1.5px] border-brass-dark bg-wedding-ivory"
       :pt="{

@@ -8,22 +8,24 @@ import Message from 'primevue/message'
 
 import wedding from '@/data/wedding.json'
 import { getAudio } from '@/utils/mediaHelper'
+import { weddingService } from '@/services/weddingService'
 
 const visible = defineModel('visible', {
   type: Boolean,
   default: false,
 })
 
-const music = ref(
+const props = defineProps({ weddingId: { type: String, required: true } })
+const busy = ref(false)
+const ready = ref(false)
+const defaultMusic =
   wedding.music?.enabled && wedding.music?.file
     ? {
         name: wedding.music.file,
         url: getAudio(wedding.music.file),
       }
-    : null,
-)
-
-let uploadedMusicUrl = null
+    : null
+const music = ref(defaultMusic)
 
 const selectedFile = ref(null)
 const isPlaying = ref(false)
@@ -59,6 +61,7 @@ audio.onended = () => {
 }
 
 const selectMusic = (event) => {
+  if (!event.files[0]) return
   stopMusic()
 
   if (previewUrl) URL.revokeObjectURL(previewUrl)
@@ -67,34 +70,25 @@ const selectMusic = (event) => {
   previewUrl = URL.createObjectURL(selectedFile.value)
 }
 
-const saveMusic = () => {
-  if (!selectedFile.value) return
-
-  if (uploadedMusicUrl) {
-    URL.revokeObjectURL(uploadedMusicUrl)
-  }
-
-  uploadedMusicUrl = URL.createObjectURL(selectedFile.value)
-
-  music.value = {
-    name: selectedFile.value.name,
-    url: uploadedMusicUrl,
-  }
-
-  visible.value = false
-}
-
-const removeMusic = () => {
+const changeMusic = async (file) => {
+  if (busy.value || !ready.value) return
   stopMusic()
-
-  if (uploadedMusicUrl) {
-    URL.revokeObjectURL(uploadedMusicUrl)
-    uploadedMusicUrl = null
+  busy.value = true
+  error.value = ''
+  try {
+    const music = file
+      ? { path: await weddingService.upload(props.weddingId, file), name: file.name }
+      : null
+    await weddingService.saveMedia(props.weddingId, { music })
+    visible.value = false
+  } catch {
+    error.value = 'Unable to save music. Check the file type and size, then retry.'
+  } finally {
+    busy.value = false
   }
-
-  music.value = null
-  visible.value = false
 }
+const saveMusic = () => selectedFile.value && changeMusic(selectedFile.value)
+const removeMusic = () => changeMusic(null)
 
 const reset = () => {
   stopMusic()
@@ -108,14 +102,27 @@ const reset = () => {
 
 onBeforeUnmount(() => {
   reset()
-
-  if (uploadedMusicUrl) {
-    URL.revokeObjectURL(uploadedMusicUrl)
-  }
 })
 
-watch(visible, (value) => {
-  if (!value) reset()
+watch(visible, async (value, _, onCleanup) => {
+  reset()
+  if (!value) return
+  let current = true
+  onCleanup(() => { current = false })
+  busy.value = true
+  ready.value = false
+  try {
+    const { media } = await weddingService.load()
+    if (!current) return
+    music.value = media.music === undefined ? defaultMusic
+      : media.music ? { name: media.music.name, url: weddingService.mediaUrl(media.music.path) }
+        : null
+    ready.value = true
+  } catch {
+    if (current) error.value = 'Unable to load music. Reopen the editor to retry.'
+  } finally {
+    if (current) busy.value = false
+  }
 })
 </script>
 
@@ -203,7 +210,7 @@ watch(visible, (value) => {
           :label="$t('admin.music.remove')"
           severity="danger"
           outlined
-          :disabled="!music"
+          :disabled="!music || busy || !ready"
           @click="removeMusic"
         />
 
@@ -218,7 +225,8 @@ watch(visible, (value) => {
           <Button
             :label="$t('admin.music.save')"
             icon="pi pi-save"
-            :disabled="!selectedFile"
+            :disabled="!selectedFile || !ready"
+            :loading="busy"
             @click="saveMusic"
           />
         </div>

@@ -17,21 +17,36 @@ import Dialog from 'primevue/dialog'
 
 import AddGuestDialog from '@/components/admin/dialogs/AddGuestDialog.vue'
 import AddGroupDialog from '@/components/admin/dialogs/AddGroupDialog.vue'
+import { guestService } from '@/services/guestService'
 
 const { t } = useI18n()
 
 const toast = useToast()
 
-const emit = defineEmits(['add-guest', 'add-group', 'edit-guest', 'delete-guest'])
+const props = defineProps({ weddingId: { type: String, required: true } })
+const saving = ref(false)
 
 const search = ref('')
 const selectedStatus = ref(null)
+const selectedInviter = ref(null)
+const inviterOptions = computed(() => [
+  { label: t('admin.guests.allInviters'), value: null },
+  { label: t('admin.invitedBy.groom'), value: 'groom' },
+  { label: t('admin.invitedBy.bride'), value: 'bride' },
+])
+const filterSelectParts = {
+  label: 'flex-1 truncate',
+  dropdown: 'flex items-center justify-center',
+  overlay: 'z-50 mt-1 rounded-lg border border-brass-light bg-white shadow-lg',
+  list: 'flex flex-col gap-1 p-2',
+  option: 'cursor-pointer rounded-md px-3 py-2 text-sm hover:bg-paper',
+}
 const dataTable = ref(null)
 const showDeleteDialog = ref(false)
 const selectedDeleteGuest = ref(null)
 // Pagination
 const first = ref(0)
-const rows = ref(10)
+const rows = ref(20)
 
 // Dialog states
 const showAddGuestDialog = ref(false)
@@ -45,13 +60,6 @@ const guests = defineModel('guests', {
   type: Array,
   required: true,
 })
-
-// Generate temporary unique IDs
-let nextId = Math.max(0, ...guests.value.map((guest) => guest.id)) + 1
-
-const generateId = () => {
-  return nextId++
-}
 
 // Success notification
 const showSuccess = (message) => {
@@ -73,11 +81,6 @@ const showError = (message) => {
   })
 }
 
-// Check if an invitation slug already exists
-const slugExists = (slug) => {
-  return guests.value.some((guest) => guest.slug === slug)
-}
-
 // Open Add guest dialog
 const openAddGuestDialog = () => {
   selectedGuest.value = null
@@ -90,57 +93,47 @@ const openAddGroupDialog = () => {
   showAddGroupDialog.value = true
 }
 
-// Add individual guest
-const addGuest = (guest) => {
-  if (slugExists(guest.slug)) {
-    showError('This invitation link already exists.')
-    return
+const persistGuestChange = async (action, onSaved, successMessage) => {
+  if (saving.value) return
+  saving.value = true
+
+  try {
+    await action()
+    onSaved()
+    try {
+      guests.value = await guestService.list(props.weddingId)
+      showSuccess(successMessage)
+    } catch {
+      showError('Changes were saved. Refresh to reload the guest list.')
+    }
+  } catch (error) {
+    showError(
+      error.code === '23505'
+        ? 'This invitation link already exists.'
+        : 'Unable to save the guest change. Please try again.',
+    )
+  } finally {
+    saving.value = false
   }
-
-  const newGuest = {
-    ...guest,
-    id: generateId(),
-    group: null,
-    maximum: 1,
-    status: 'pending',
-  }
-
-  guests.value.push(newGuest)
-
-  showAddGuestDialog.value = false
-
-  emit('add-guest', newGuest)
-
-  showSuccess('Guest added successfully.')
 }
 
-// Add group
-const addGroup = (group) => {
-  if (slugExists(group.slug)) {
-    showError('This invitation link already exists.')
-    return
-  }
+const saveGuest = (guest) =>
+  persistGuestChange(
+    () => guestService.save(props.weddingId, guest, false),
+    () => {
+      showAddGuestDialog.value = false
+    },
+    guest.invitationId ? 'Guest updated successfully.' : 'Guest added successfully.',
+  )
 
-  const newMembers = group.members.map((member) => ({
-    id: generateId(),
-    name: member.name,
-    group: group.name,
-    invitedBy: group.invitedBy,
-    phone: group.phone,
-    status: 'pending',
-    maximum: group.members.length,
-    slug: group.slug,
-  }))
-
-  guests.value.push(...newMembers)
-
-  showAddGroupDialog.value = false
-
-  emit('add-group', newMembers)
-
-  showSuccess('Group added successfully.')
-}
-
+const saveGroup = (group) =>
+  persistGuestChange(
+    () => guestService.save(props.weddingId, group, true),
+    () => {
+      showAddGroupDialog.value = false
+    },
+    group.invitationId ? 'Group updated successfully.' : 'Group added successfully.',
+  )
 // Open the correct edit dialog
 const editGuest = (guest) => {
   if (guest.group) {
@@ -148,6 +141,7 @@ const editGuest = (guest) => {
     const members = guests.value.filter((member) => member.slug === guest.slug)
 
     selectedGroup.value = {
+      invitationId: guest.invitationId,
       name: guest.group,
       invitedBy: guest.invitedBy,
       phone: guest.phone || '',
@@ -168,104 +162,6 @@ const editGuest = (guest) => {
   }
 }
 
-// Update individual guest
-const updateGuest = (updatedGuest) => {
-  const index = guests.value.findIndex((guest) => guest.id === updatedGuest.id)
-
-  if (index === -1) {
-    showError('Guest not found.')
-    return
-  }
-
-  const originalGuest = guests.value[index]
-
-  // Check if the new slug belongs to another invitation
-  const duplicateSlug = guests.value.some(
-    (guest) => guest.slug === updatedGuest.slug && guest.id !== updatedGuest.id,
-  )
-
-  if (duplicateSlug) {
-    showError('This invitation link already exists.')
-    return
-  }
-
-  guests.value[index] = {
-    ...originalGuest,
-    ...updatedGuest,
-    id: originalGuest.id,
-    slug: updatedGuest.slug,
-    status: originalGuest.status,
-    maximum: 1,
-    group: null,
-  }
-
-  showAddGuestDialog.value = false
-
-  emit('edit-guest', guests.value[index])
-
-  showSuccess('Guest updated successfully.')
-}
-
-// Update group
-const updateGroup = (updatedGroup) => {
-  const originalSlug = selectedGroup.value?.slug
-
-  // Find existing group members
-  const originalMembers = guests.value.filter((guest) => guest.slug === originalSlug)
-
-  if (originalMembers.length === 0) {
-    showError('Group not found.')
-    return
-  }
-
-  // Check if the new slug belongs to another invitation
-  const duplicateSlug = guests.value.some(
-    (guest) => guest.slug === updatedGroup.slug && guest.slug !== originalSlug,
-  )
-
-  if (duplicateSlug) {
-    showError('This invitation link already exists.')
-    return
-  }
-
-  // Find the original group position
-  const firstGroupIndex = guests.value.findIndex((guest) => guest.slug === originalSlug)
-
-  // Update group members
-  const updatedMembers = updatedGroup.members.map((member) => {
-    const originalMember = originalMembers.find((guest) => guest.id === member.id)
-
-    return {
-      ...originalMember,
-      id: originalMember ? originalMember.id : generateId(),
-      name: member.name,
-      group: updatedGroup.name,
-      invitedBy: updatedGroup.invitedBy,
-      phone: updatedGroup.phone,
-      status: originalMember ? originalMember.status : 'pending',
-      maximum: updatedGroup.members.length,
-      slug: updatedGroup.slug,
-    }
-  })
-
-  // Remove previous group rows
-  const remainingGuests = guests.value.filter((guest) => guest.slug !== originalSlug)
-
-  // Insert updated members
-  remainingGuests.splice(firstGroupIndex, 0, ...updatedMembers)
-
-  guests.value = remainingGuests
-
-  showAddGroupDialog.value = false
-
-  emit('edit-guest', {
-    ...updatedGroup,
-    members: updatedMembers,
-  })
-
-  showSuccess('Group updated successfully.')
-}
-
 // RSVP filter options
 const statusOptions = computed(() => [
   { label: t('admin.statuses.all'), value: 'all' },
@@ -284,8 +180,10 @@ const filteredGuests = computed(() => {
       (guest.group || '').toLowerCase().includes(searchValue)
 
     const matchesStatus = selectedStatus.value === null || guest.status === selectedStatus.value
+    const matchesInviter = selectedInviter.value === null
+      || guest.invitedBy?.trim().toLowerCase() === selectedInviter.value
 
-    return matchesSearch && matchesStatus
+    return matchesSearch && matchesStatus && matchesInviter
   })
 })
 
@@ -313,7 +211,12 @@ const getStatusClass = (status) => {
 
 // Generate invitation URL
 const getInvitationLink = (guest) => {
-  return `${window.location.origin}/invite/${guest.slug}`
+  const url = new URL(
+    `${import.meta.env.BASE_URL}invite/${encodeURIComponent(guest.slug)}`,
+    window.location.origin,
+  )
+  url.hash = guest.publicToken
+  return url.href
 }
 
 // Copy invitation link
@@ -356,34 +259,18 @@ const closeDeleteDialog = () => {
   selectedDeleteGuest.value = null
 }
 
-// Delete selected guest
 const deleteGuest = () => {
-  if (!selectedDeleteGuest.value) {
-    return
-  }
+  const guest = selectedDeleteGuest.value
+  if (!guest) return
 
-  const deletedGuest = selectedDeleteGuest.value
-
-  // Remove the selected guest
-  guests.value = guests.value.filter((guest) => guest.id !== deletedGuest.id)
-
-  // Recalculate the number of group members
-  if (deletedGuest.group) {
-    const remainingMembers = guests.value.filter((guest) => guest.slug === deletedGuest.slug)
-
-    remainingMembers.forEach((member) => {
-      member.maximum = remainingMembers.length
-    })
-  }
-
-  emit('delete-guest', deletedGuest)
-
-  showSuccess('Guest deleted successfully.')
-
-  closeDeleteDialog()
+  return persistGuestChange(
+    () => guestService.remove(guest),
+    closeDeleteDialog,
+    'Guest deleted successfully.',
+  )
 }
 // Return to the first page when searching or filtering
-watch([search, selectedStatus], () => {
+watch([search, selectedStatus, selectedInviter], () => {
   first.value = 0
 })
 
@@ -460,13 +347,18 @@ watch(
         aria-label="Filter by RSVP status"
         unstyled
         class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-brass-light bg-white px-4 py-3 font-body text-sm sm:w-52"
-        :pt="{
-          label: 'flex-1 truncate',
-          dropdown: 'flex items-center justify-center',
-          overlay: 'z-50 mt-1 rounded-lg border border-brass-light bg-white shadow-lg',
-          list: 'flex flex-col gap-1 p-2',
-          option: 'cursor-pointer rounded-md px-3 py-2 text-sm hover:bg-paper',
-        }"
+        :pt="filterSelectParts"
+      />
+      <Select
+        v-model="selectedInviter"
+        :options="inviterOptions"
+        option-label="label"
+        option-value="value"
+        :placeholder="$t('admin.guests.allInviters')"
+        :aria-label="$t('admin.guests.invitedBy')"
+        unstyled
+        class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-brass-light bg-white px-4 py-3 font-body text-sm sm:w-44"
+        :pt="filterSelectParts"
       />
     </div>
 
@@ -553,6 +445,7 @@ watch(
                   unstyled
                   class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-brass-light hover:bg-paper"
                   @click="copyInvitation(data)"
+                  :disabled="!data.publicToken"
                 />
 
                 <!-- WhatsApp -->
@@ -563,6 +456,7 @@ watch(
                   unstyled
                   class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-green-300 px-3 py-2 text-xs text-green-700 hover:bg-green-50"
                   @click="shareWhatsApp(data)"
+                  :disabled="!data.publicToken"
                 />
 
                 <!-- Edit -->
@@ -609,16 +503,16 @@ watch(
   <AddGuestDialog
     v-model:visible="showAddGuestDialog"
     :initial-data="selectedGuest"
-    @save="addGuest"
-    @update="updateGuest"
+    @save="saveGuest"
+    @update="saveGuest"
   />
 
   <!-- Add / Edit group dialog -->
   <AddGroupDialog
     v-model:visible="showAddGroupDialog"
     :initial-data="selectedGroup"
-    @save="addGroup"
-    @update="updateGroup"
+    @save="saveGroup"
+    @update="saveGroup"
   />
   <Dialog
     v-model:visible="showDeleteDialog"
@@ -653,7 +547,13 @@ watch(
       <div class="flex w-full justify-end gap-3">
         <Button label="Cancel" severity="secondary" outlined @click="closeDeleteDialog" />
 
-        <Button label="Delete" icon="pi pi-trash" severity="danger" @click="deleteGuest" />
+        <Button
+          label="Delete"
+          icon="pi pi-trash"
+          severity="danger"
+          :loading="saving"
+          @click="deleteGuest"
+        />
       </div>
     </template>
   </Dialog>
