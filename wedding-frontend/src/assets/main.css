@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+  /* Wedding colors */
+  --color-wedding-background: #ebe7de;
+  --color-wedding-ivory: #faf8f4;
+  --color-wedding-gold: #d4af37;
+  --color-wedding-light-gold: #e3ca87;
+  --color-wedding-dark-gold: #a17d24;
+  --color-wedding-text: #806f58;
+  --color-wedding-muted: #a89b89;
+
+  /* Original wedding colors */
+  --color-brass: #d4af37;
+  --color-brass-light: #e8d5b7;
+  --color-brass-dark: #c9a84c;
+
+  /* Paper colors */
+  --color-paper: #f4ede2;
+  --color-paper-dim: #efe5d2;
+
+  /* Text colors */
+  --color-ink-700: #8b7d6b;
+
+  /* Typography */
+  --font-display: 'Fraunces', serif;
+  --font-script: 'Cormorant Garamond', serif;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-arabic: 'Amiri', serif;
+
+  /* Invitation width */
+  --container-invitation: 540px;
+
+  /* Letter spacing */
+  --tracking-widest2: 0.35em;
+
+  /* Animations */
+  --animate-scratch-hand: scratch-hand 1.7s ease-in-out infinite;
+
+  @keyframes scratch-hand {
+    0%,
+    100% {
+      transform: translateX(-10px);
+    }
+
+    50% {
+      transform: translateX(10px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-wedding-background font-body text-wedding-text;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  /* Arabic typography */
+  html[lang='ar'] {
+    --font-body: 'Amiri', serif;
+    --font-heading: 'Amiri', serif;
+    --font-display: 'Amiri', serif;
+    --font-script: 'Amiri', serif;
+
+    letter-spacing: normal;
+  }
+
+  html[lang='ar'] p,
+  html[lang='ar'] span,
+  html[lang='ar'] button,
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3 {
+    letter-spacing: normal;
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

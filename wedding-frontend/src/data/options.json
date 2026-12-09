@@ -1,0 +1,50 @@
+{
+  "invitedBy": [
+    {
+      "label": "Groom",
+      "value": "Groom"
+    },
+    {
+      "label": "Bride",
+      "value": "Bride"
+    },
+    {
+      "label": "Both",
+      "value": "Both"
+    }
+  ],
+  "rsvpStatuses": [
+    {
+      "label": "Coming",
+      "value": "confirmed",
+      "severity": "success"
+    },
+    {
+      "label": "Not coming",
+      "value": "declined",
+      "severity": "danger"
+    },
+    {
+      "label": "No response",
+      "value": "pending",
+      "severity": "warn"
+    }
+  ],
+  "pagination": {
+    "guestsPerPage": 10,
+    "messagesPerPage": 10
+  },
+  "validation": {
+    "minimumGroupMembers": 2
+  },
+  "languages": [
+    {
+      "label": "EN",
+      "value": "en"
+    },
+    {
+      "label": "AR",
+      "value": "ar"
+    }
+  ]
+}

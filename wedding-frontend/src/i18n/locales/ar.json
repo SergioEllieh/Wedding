@@ -1,0 +1,361 @@
+{
+  "general": {
+    "title": "نمر وثريا",
+    "language": "العربية"
+  },
+  "couple": {
+    "groom": {
+      "name": "نمر",
+      "parents": "جابر وحياة",
+      "familyName": "العليه"
+    },
+    "bride": {
+      "name": "ثريا",
+      "parents": "طوني ووفاء",
+      "familyName": "داغر"
+    }
+  },
+  "opening": {
+    "buttonLabel": "اضغط للفتح",
+    "ariaLabel": "فتح دعوة الزفاف"
+  },
+  "hero": {
+    "imageAlt": "العروسان",
+    "scrollLabel": "انتقل إلى تفاصيل الدعوة"
+  },
+  "invitation": {
+    "bibleVerse": {
+      "firstLine": "«إِذًا لَيْسَا بَعْدُ اثْنَيْنِ بَلْ جَسَدٌ وَاحِدٌ.",
+      "secondLine": "فَالَّذِي جَمَعَهُ اللَّهُ لَا يُفَرِّقْهُ إِنْسَانٌ»",
+      "reference": "— متى ١٩:٦"
+    },
+    "familyAnnouncement": "بمشاركة عائلتيهما",
+    "nameSeparator": "و",
+    "announcement": "يتشرفان بدعوتكم لمشاركتهما فرحة زفافهما",
+    "dateLabel": "وذلك يوم"
+  },
+  "scratchDate": {
+    "title": "اكشط لاكتشاف تاريخ الزفاف",
+    "instruction": "اكشط الدوائر الثلاث للمتابعة",
+    "revealLabel": "إظهار تاريخ الزفاف",
+    "day": "اليوم",
+    "month": "الشهر",
+    "year": "السنة",
+    "completed": "تاريخ زفافنا"
+  },
+  "countdown": {
+    "title": "العد التنازلي",
+    "subtitle": "حتى يوم زفافنا",
+    "days": "أيام",
+    "hours": "ساعات",
+    "minutes": "دقائق",
+    "seconds": "ثوانٍ"
+  },
+  "story": {
+    "title": "قصتنا",
+    "hello": "اللقاء الأول",
+    "firstDate": "الموعد الأول",
+    "proposal": "طلب الزواج",
+    "engagement": "الخطوبة"
+  },
+  "locations": {
+    "title": "الموقع",
+    "address": "العنوان",
+    "openMap": "افتح في خرائط غوغل",
+    "ceremony": {
+      "title": "الإكليل",
+      "name": "كنيسة مار مارون",
+      "address": "عكلين، الدبية"
+    },
+    "reception": {
+      "title": "حفل الزفاف",
+      "name": "شاتو دو مير",
+      "address": "الدامور"
+    }
+  },
+  "gift": {
+    "title": "هدية الزفاف",
+    "description": "حضوركم هو أجمل هدية لنا. وإن رغبتم في تقديم هدية إضافية، يسعدنا استقبال مساهمتكم عبر Whish.",
+    "provider": "Whish Money",
+    "numberLabel": "رقم Whish"
+  },
+  "rsvp": {
+    "label": "تأكيد الحضور",
+    "title": "هل ستشاركوننا فرحتنا؟",
+    "deadline": "يرجى تأكيد حضوركم قبل {date}",
+    "accept": "أقبل بكل سرور",
+    "decline": "أعتذر عن الحضور",
+    "guestCount": "عدد الضيوف الحاضرين",
+    "attending": "عدد الحاضرين: {count}",
+    "whoAttending": "من سيحضر؟",
+    "message": "رسالة للعروسين (اختياري)",
+    "submit": "إرسال الرد",
+    "demoSuccess": "تم التحقق من ردكم بنجاح لأغراض الاختبار.",
+    "unavailable": "هذه الدعوة غير متاحة."
+  },
+  "music": {
+    "playLabel": "تشغيل الموسيقى",
+    "pauseLabel": "إيقاف الموسيقى مؤقتًا"
+  },
+  "footer": {
+    "title": "مع الحب والامتنان",
+    "description": "نتطلع بشوق للاحتفال معكم!",
+    "signature": "نمر وثريا",
+    "imageAlt": "العروسان"
+  },
+  "languageSwitcher": {
+    "english": "EN",
+    "arabic": "AR",
+    "switchToEnglish": "التبديل إلى الإنجليزية",
+    "switchToArabic": "التبديل إلى العربية"
+  },
+  "admin": {
+    "title": "إدارة حفل الزفاف",
+    "tabs": {
+      "guests": "قائمة المدعوين",
+      "messages": "رسائل تأكيد الحضور"
+    },
+    "stats": {
+      "totalInvited": "إجمالي المدعوين",
+      "confirmed": "أكدوا الحضور",
+      "declined": "اعتذروا عن الحضور",
+      "noResponse": "لم يردوا"
+    },
+    "guests": {
+      "title": "قائمة المدعوين",
+      "search": "البحث عن المدعوين...",
+      "addGuest": "إضافة مدعو",
+      "addGroup": "إضافة مجموعة",
+      "editGuest": "تعديل مدعو",
+      "editGroup": "تعديل مجموعة",
+      "export": "تصدير",
+      "name": "الاسم",
+      "group": "المجموعة",
+      "phone": "رقم الهاتف",
+      "slug": "معرّف الدعوة",
+      "invitedBy": "الدعوة من",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "members": "الأعضاء",
+      "addMember": "إضافة عضو",
+      "removeMember": "إزالة عضو",
+      "empty": "لا يوجد مدعوون.",
+      "copyLink": "نسخ رابط الدعوة",
+      "sendWhatsApp": "إرسال عبر واتساب"
+    },
+    "invitedBy": {
+      "groom": "العريس",
+      "bride": "العروس",
+      "both": "كلاهما"
+    },
+    "statuses": {
+      "all": "جميع الحالات",
+      "confirmed": "سيحضر",
+      "declined": "لن يحضر",
+      "pending": "لم يرد"
+    },
+    "messages": {
+      "title": "رسائل تأكيد الحضور",
+      "description": "الرسائل المرسلة مع ردود تأكيد الحضور.",
+      "guest": "المدعو / المجموعة",
+      "attending": "الحضور",
+      "message": "الرسالة",
+      "empty": "لا توجد رسائل حتى الآن.",
+      "unknownGuest": "مدعو غير معروف"
+    },
+    "common": {
+      "yes": "نعم",
+      "no": "لا",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "close": "إغلاق"
+    },
+    "dialogs": {
+      "guest": {
+        "addDescription": "إنشاء دعوة زفاف خاصة بالمدعو.",
+        "editDescription": "تحديث معلومات دعوة المدعو.",
+        "namePlaceholder": "أدخل اسم المدعو",
+        "slugPlaceholder": "guest-name"
+      },
+      "group": {
+        "addDescription": "إنشاء دعوة مشتركة لعائلة أو مجموعة.",
+        "editDescription": "تحديث معلومات المجموعة وأعضائها.",
+        "namePlaceholder": "أدخل اسم المجموعة",
+        "slugPlaceholder": "family-name",
+        "memberPlaceholder": "الاسم الكامل للعضو {number}",
+        "guestCount": "عدد المدعوين: {count}"
+      },
+      "fullName": "الاسم الكامل",
+      "groupName": "اسم المجموعة",
+      "phoneNumber": "رقم الهاتف",
+      "selectInvitedBy": "اختر جهة الدعوة",
+      "saveChanges": "حفظ التغييرات",
+      "groupMembers": "أعضاء المجموعة"
+    },
+    "pagination": {
+      "report": "عرض {first} إلى {last} من أصل {totalRecords}"
+    },
+    "weddingDetails": {
+      "title": "تعديل تفاصيل الزفاف",
+      "description": "تعديل النصوص والعناوين وإظهار الأقسام والتاريخ وأرقام Whish. يمكن تعديل الصور والموسيقى من الأقسام المخصصة لها.",
+      "sections": {
+        "verse": "تعديل الآية الإنجيلية",
+        "invitation": "تعديل قسم الدعوة",
+        "date": "تعديل التاريخ",
+        "countdown": "تعديل العد التنازلي",
+        "story": "تعديل قصتنا",
+        "locations": "تعديل الموقع",
+        "gift": "تعديل هدايا الزفاف",
+        "rsvp": "تعديل تأكيد الحضور",
+        "footer": "تعديل القسم الختامي"
+      },
+      "back": "رجوع",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ...",
+      "reset": "استعادة الإعدادات الأصلية"
+    },
+    "editors": {
+      "verse": {
+        "title": "تعديل الآية",
+        "show": "إظهار قسم الآية",
+        "text": "الآية الإنجيلية",
+        "reference": "مرجع الآية"
+      },
+      "weddingEditor": {
+        "title": "تعديل تفاصيل الزفاف",
+        "show": "إظهار القسم",
+        "save": "حفظ المسودة",
+        "back": "رجوع",
+        "reset": "استعادة الافتراضي",
+        "close": "إغلاق",
+        "layout": "نمط الدعوة",
+        "personalized": "شخصية",
+        "combined": "موحدة",
+        "date": "تعديل التاريخ",
+        "time": "الوقت",
+        "venue": "اسم المكان",
+        "address": "العنوان",
+        "map": "رابط أو بحث الخريطة",
+        "brideNumber": "رقم العروس",
+        "groomNumber": "رقم العريس",
+        "deadline": "مهلة الرد",
+        "add": "إضافة قصة",
+        "remove": "حذف",
+        "image": "الصورة",
+        "storyTitle": "عنوان القصة",
+        "showTitle": "إظهار العنوان",
+        "up": "نقل لأعلى",
+        "down": "نقل لأسفل",
+        "draft": "مسودة مؤقتة غير منشورة.",
+        "preview": "معاينة",
+        "position": "الموضع",
+        "verse": "تعديل الآية",
+        "verse0": "السطر الأول للآية",
+        "verse1": "السطر الثاني للآية",
+        "verse2": "مرجع الآية",
+        "invitation": "تعديل قسم الدعوة",
+        "invitation0": "مقدمة العائلتين",
+        "invitation1": "والدا العريس",
+        "invitation2": "عائلة العريس",
+        "invitation3": "والدا العروس",
+        "invitation4": "عائلة العروس",
+        "invitation5": "اسم العريس",
+        "invitation6": "اسم العروس",
+        "invitation7": "نص الدعوة",
+        "invitation8": "نص الاحتفال",
+        "date0": "مقدمة التاريخ",
+        "countdown": "تعديل العد التنازلي",
+        "countdown0": "العنوان",
+        "countdown1": "العنوان الفرعي",
+        "countdown2": "أيام",
+        "countdown3": "ساعات",
+        "countdown4": "دقائق",
+        "countdown5": "ثوانٍ",
+        "story": "تعديل قصتنا",
+        "story0": "عنوان القسم",
+        "location": "تعديل الموقع",
+        "location0": "عنوان القسم",
+        "location1": "عنوان الإكليل",
+        "location2": "عنوان الحفل",
+        "location3": "العنوان",
+        "location4": "زر خريطة الإكليل",
+        "location5": "زر خريطة الحفل",
+        "location6": "زر الخريطة",
+        "gifts": "تعديل الهدايا",
+        "gifts0": "عنوان القسم",
+        "gifts1": "الرسالة",
+        "gifts2": "عنوان Whish",
+        "gifts3": "عنوان الرقم",
+        "rsvp": "تعديل تأكيد الحضور",
+        "rsvp0": "المقدمة",
+        "rsvp1": "العنوان",
+        "rsvp2": "نص المهلة",
+        "rsvp3": "قبول الدعوة",
+        "rsvp4": "رفض الدعوة",
+        "rsvp5": "عدد المدعوين",
+        "rsvp6": "تعليمات الحضور",
+        "rsvp7": "الرسالة",
+        "rsvp8": "إرسال",
+        "rsvp9": "تحديث",
+        "rsvp10": "عنوان التأكيد",
+        "rsvp11": "رسالة القبول",
+        "rsvp12": "رسالة الرفض",
+        "rsvp13": "تعديل الرد",
+        "footer": "تعديل التذييل",
+        "footer0": "العنوان",
+        "footer1": "رسالة الختام",
+        "footer2": "التوقيع"
+      },
+      "music": {
+        "title": "تعديل الموسيقى",
+        "current": "الموسيقى الحالية",
+        "empty": "لا توجد موسيقى.",
+        "preview": "معاينة / تشغيل",
+        "stop": "إيقاف",
+        "upload": "تحميل ملف MP3 جديد",
+        "choose": "اختر ملفاً",
+        "remove": "إزالة الموسيقى",
+        "save": "حفظ الموسيقى"
+      },
+      "images": {
+        "title": "تعديل الصور",
+        "add": "إضافة صورة",
+        "replace": "استبدال الصورة",
+        "edit": "تعديل الصورة",
+        "remove": "حذف الصورة",
+        "reset": "إعادة التعيين",
+        "save": "حفظ الصور",
+        "apply": "تطبيق التعديلات",
+        "empty": "لا توجد صورة",
+        "zoomIn": "تكبير",
+        "zoomOut": "تصغير",
+        "rotateLeft": "تدوير لليسار",
+        "rotateRight": "تدوير لليمين",
+        "flip": "عكس الصورة",
+        "sections": {
+          "opening": "شاشة البداية",
+          "hero": "القسم الرئيسي",
+          "countdown": "صورة العد التنازلي",
+          "story": "صورة قصتنا",
+          "locations": "صورة الموقع",
+          "gift": "صورة الهدايا",
+          "rsvp": "صورة تأكيد الحضور",
+          "footer": "الصورة الختامية"
+        }
+      },
+      "login": {
+        "title": "تسجيل دخول المسؤول",
+        "description": "سجّل الدخول لإدارة دعوة الزفاف.",
+        "username": "اسم المستخدم",
+        "usernamePlaceholder": "أدخل اسم المستخدم",
+        "password": "كلمة المرور",
+        "passwordPlaceholder": "أدخل كلمة المرور",
+        "submit": "تسجيل الدخول",
+        "error": "تعذر تسجيل الدخول. تحقق من بياناتك أو حاول مرة أخرى لاحقاً.",
+        "logout": "تسجيل الخروج"
+      }
+    }
+  }
+}

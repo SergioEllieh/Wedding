@@ -1,0 +1,353 @@
+{
+  "general": {
+    "title": "Nemer & Thouraya",
+    "language": "English"
+  },
+  "couple": {
+    "groom": {
+      "name": "Nemer",
+      "parents": "Jaber & Hayat",
+      "familyName": "Ellieh"
+    },
+    "bride": {
+      "name": "Thouraya",
+      "parents": "Tony & Wafaa",
+      "familyName": "Dagher"
+    }
+  },
+  "opening": {
+    "buttonLabel": "Tap to Open",
+    "ariaLabel": "Open wedding invitation"
+  },
+  "hero": {
+    "imageAlt": "Wedding couple",
+    "scrollLabel": "Scroll to invitation details"
+  },
+  "invitation": {
+    "bibleVerse": {
+      "firstLine": "«إِذًا لَيْسَا بَعْدُ اثْنَيْنِ بَلْ جَسَدٌ وَاحِدٌ.",
+      "secondLine": "فَالَّذِي جَمَعَهُ اللَّهُ لَا يُفَرِّقْهُ إِنْسَانٌ»",
+      "reference": "— متى ١٩:٦"
+    },
+    "familyAnnouncement": "Together with their families",
+    "nameSeparator": "&",
+    "announcement": "joyfully invite you to celebrate their wedding celebration",
+    "dateLabel": "On"
+  },
+  "scratchDate": {
+    "title": "Scratch to discover the date",
+    "instruction": "Scratch all three circles to continue",
+    "revealLabel": "Reveal wedding date",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "completed": "Our wedding date"
+  },
+  "countdown": {
+    "title": "CountDown",
+    "subtitle": "Until Our Wedding Day",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "story": {
+    "title": "Our Story",
+    "hello": "Hello",
+    "firstDate": "First Date",
+    "proposal": "Proposal",
+    "engagement": "Engagement"
+  },
+  "locations": {
+    "title": "Location",
+    "address": "Address",
+    "openMap": "Open in Google Maps",
+    "ceremony": {
+      "title": "Ceremony",
+      "name": "Saint Maroun Church",
+      "address": "Aaklein, Debbieh"
+    },
+    "reception": {
+      "title": "Reception",
+      "name": "Château de Mer",
+      "address": "Damour"
+    }
+  },
+  "gift": {
+    "title": "Wedding Gift",
+    "description": "Your presence is the greatest gift of all. Should you wish to honor us further, a contribution via Whish is warmly welcomed.",
+    "provider": "Whish Money",
+    "numberLabel": "Whish Number"
+  },
+  "rsvp": {
+    "label": "RSVP",
+    "title": "Will you join us?",
+    "deadline": "Please confirm your attendance by {date}",
+    "accept": "Joyfully accept",
+    "decline": "Regretfully decline",
+    "guestCount": "Number of guests attending",
+    "attending": "{count} guest(s) attending",
+    "whoAttending": "Who will be attending?",
+    "message": "A message for the couple (optional)",
+    "submit": "Send RSVP",
+    "demoSuccess": "Your response has been validated for testing.",
+    "unavailable": "This invitation is unavailable."
+  },
+  "music": {
+    "playLabel": "Play music",
+    "pauseLabel": "Pause music"
+  },
+  "footer": {
+    "title": "With love and gratitude",
+    "description": "We can’t wait to celebrate with you!",
+    "signature": "Nemer & Thouraya",
+    "imageAlt": "The wedding couple"
+  },
+  "languageSwitcher": {
+    "english": "EN",
+    "arabic": "AR",
+    "switchToEnglish": "Switch to English",
+    "switchToArabic": "Switch to Arabic"
+  },
+  "admin": {
+    "title": "Wedding Administration",
+    "tabs": {
+      "guests": "Guest list",
+      "messages": "RSVP messages"
+    },
+    "stats": {
+      "totalInvited": "Total invited",
+      "confirmed": "Confirmed",
+      "declined": "Declined",
+      "noResponse": "No response"
+    },
+    "guests": {
+      "title": "Guest list",
+      "search": "Search guests...",
+      "addGuest": "Add Guest",
+      "addGroup": "Add Group",
+      "editGuest": "Edit Guest",
+      "editGroup": "Edit Group",
+      "export": "Export",
+      "name": "Name",
+      "group": "Group",
+      "phone": "Phone",
+      "slug": "Invitation slug",
+      "invitedBy": "Invited by",
+      "status": "Status",
+      "actions": "Actions",
+      "members": "Members",
+      "addMember": "Add Member",
+      "removeMember": "Remove Member",
+      "empty": "No guests found.",
+      "copyLink": "Copy invitation link",
+      "sendWhatsApp": "Send via WhatsApp"
+    },
+    "invitedBy": {
+      "groom": "Groom",
+      "bride": "Bride",
+      "both": "Both"
+    },
+    "statuses": {
+      "all": "All statuses",
+      "confirmed": "Coming",
+      "declined": "Not coming",
+      "pending": "No response"
+    },
+    "messages": {
+      "title": "RSVP messages",
+      "description": "Messages submitted with each invitation RSVP.",
+      "guest": "Guest / Group",
+      "attending": "Attending",
+      "message": "Message",
+      "empty": "No RSVP messages yet.",
+      "unknownGuest": "Unknown Guest"
+    },
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "close": "Close"
+    },
+    "dialogs": {
+      "guest": {
+        "addDescription": "Create a personalized wedding invitation.",
+        "editDescription": "Update the guest invitation information.",
+        "namePlaceholder": "Enter guest name",
+        "slugPlaceholder": "guest-name"
+      },
+      "group": {
+        "addDescription": "Create a shared invitation for a family or group.",
+        "editDescription": "Update the group and its members.",
+        "namePlaceholder": "Enter group name",
+        "slugPlaceholder": "family-name",
+        "memberPlaceholder": "Member {number} full name",
+        "guestCount": "{count} guests"
+      },
+      "fullName": "Full name",
+      "groupName": "Group name",
+      "phoneNumber": "Phone number",
+      "selectInvitedBy": "Select invited by",
+      "saveChanges": "Save changes",
+      "groupMembers": "Group members"
+    },
+    "pagination": {
+      "report": "Showing {first} to {last} of {totalRecords}"
+    },
+    "weddingDetails": {
+      "title": "Edit Wedding Details",
+      "description": "Edit text, labels, visibility, date, and Whish numbers. Images and music remain in their dedicated editors.",
+      "sections": {
+        "verse": "Edit Verse",
+        "invitation": "Edit Invitation Section",
+        "date": "Edit Date",
+        "countdown": "Edit Countdown",
+        "story": "Edit Our Story",
+        "locations": "Edit Location",
+        "gift": "Edit Wedding Gifts",
+        "rsvp": "Edit RSVP",
+        "footer": "Edit Footer"
+      },
+      "back": "Back",
+      "save": "Save",
+      "saving": "Saving...",
+      "reset": "Reset to default"
+    },
+    "weddingEditor": {
+      "title": "Edit Wedding Details",
+      "show": "Show section",
+      "save": "Save draft",
+      "back": "Back",
+      "reset": "Reset to default",
+      "close": "Close",
+      "layout": "Invitation style",
+      "personalized": "Personalized",
+      "combined": "Combined",
+      "date": "Edit Date",
+      "time": "Time",
+      "venue": "Venue name",
+      "address": "Address",
+      "map": "Google Maps URL or query",
+      "brideNumber": "Bride Whish number",
+      "groomNumber": "Groom Whish number",
+      "deadline": "RSVP deadline",
+      "add": "Add story",
+      "remove": "Delete",
+      "image": "Image",
+      "storyTitle": "Story title",
+      "showTitle": "Show title",
+      "up": "Move up",
+      "down": "Move down",
+      "draft": "Session draft only; not published.",
+      "preview": "Preview",
+      "position": "Position",
+      "verse": "Edit Verse",
+      "verse0": "Verse first line",
+      "verse1": "Verse second line",
+      "verse2": "Verse reference",
+      "invitation": "Edit Invitation Section",
+      "invitation0": "Family introduction",
+      "invitation1": "Groom parents",
+      "invitation2": "Groom family name",
+      "invitation3": "Bride parents",
+      "invitation4": "Bride family name",
+      "invitation5": "Groom name",
+      "invitation6": "Bride name",
+      "invitation7": "Invitation line",
+      "invitation8": "Celebration line",
+      "date0": "Date introduction",
+      "countdown": "Edit Countdown",
+      "countdown0": "Title",
+      "countdown1": "Subtitle",
+      "countdown2": "Days",
+      "countdown3": "Hours",
+      "countdown4": "Minutes",
+      "countdown5": "Seconds",
+      "story": "Edit Our Story",
+      "story0": "Section title",
+      "location": "Edit Location",
+      "location0": "Section title",
+      "location1": "Ceremony label",
+      "location2": "Reception label",
+      "location3": "Address label",
+      "location4": "Ceremony map button",
+      "location5": "Reception map button",
+      "location6": "Default map button",
+      "gifts": "Edit Wedding Gifts",
+      "gifts0": "Section title",
+      "gifts1": "Message",
+      "gifts2": "Whish label",
+      "gifts3": "Number label",
+      "rsvp": "Edit RSVP",
+      "rsvp0": "Eyebrow",
+      "rsvp1": "Title",
+      "rsvp2": "Deadline text",
+      "rsvp3": "Coming label",
+      "rsvp4": "Not coming label",
+      "rsvp5": "Guest count label",
+      "rsvp6": "Attendee instruction",
+      "rsvp7": "Message label",
+      "rsvp8": "Submit text",
+      "rsvp9": "Update text",
+      "rsvp10": "Success title",
+      "rsvp11": "Coming success message",
+      "rsvp12": "Not coming success message",
+      "rsvp13": "Edit response text",
+      "footer": "Edit Footer",
+      "footer0": "Title",
+      "footer1": "Closing message",
+      "footer2": "Signature"
+    },
+    "music": {
+      "title": "Edit Music",
+      "current": "Current music",
+      "empty": "No music configured.",
+      "preview": "Preview / Play",
+      "stop": "Stop",
+      "upload": "Upload new MP3",
+      "choose": "Choose File",
+      "remove": "Remove music",
+      "save": "Save music"
+    },
+    "images": {
+      "title": "Edit Images",
+      "add": "Add image",
+      "replace": "Replace image",
+      "edit": "Edit image",
+      "remove": "Delete image",
+      "reset": "Reset",
+      "save": "Save images",
+      "apply": "Apply changes",
+      "empty": "No image selected",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "rotateLeft": "Rotate left",
+      "rotateRight": "Rotate right",
+      "flip": "Flip image",
+      "sections": {
+        "opening": "Opening screen",
+        "hero": "Hero section",
+        "countdown": "Countdown separator",
+        "story": "Our Story separator",
+        "locations": "Location separator",
+        "gift": "Wedding Gifts separator",
+        "rsvp": "RSVP separator",
+        "footer": "Footer separator"
+      }
+    },
+    "login": {
+      "title": "Admin Login",
+      "description": "Sign in to manage your wedding invitation.",
+      "username": "Username",
+      "usernamePlaceholder": "Enter your username",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Sign in",
+      "error": "Unable to sign in. Please check your credentials or try again later.",
+      "logout": "Sign out"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "weddingDate": {
+    "date": "2027-07-17",
+    "dateTime": "2027-07-17T00:00:00+03:00",
+    "timezone": "Asia/Beirut"
+  },
+  "locations": [
+    {
+      "id": "ceremony",
+      "time": "18:00",
+      "icon": "pi pi-building",
+      "mapQuery": "Saint Maroun Church Aaklein Debbieh Lebanon"
+    },
+    {
+      "id": "reception",
+      "time": "20:00",
+      "icon": "pi pi-building-columns",
+      "mapQuery": "Chateau de Mer Damour Lebanon"
+    }
+  ],
+  "gift": {
+    "enabled": true,
+    "whishNumber": "+961 71 234 567"
+  },
+  "story": [
+    {
+      "id": "hello",
+      "date": "2024-05-31",
+      "image": "hello.png",
+      "showTitle": false
+    },
+    {
+      "id": "firstDate",
+      "date": "2024-06-08",
+      "image": "firstdate.png",
+      "showTitle": true
+    },
+    {
+      "id": "proposal",
+      "date": "2025-06-14",
+      "image": "proposal.png",
+      "showTitle": true
+    },
+    {
+      "id": "engagement",
+      "date": "2025-07-05",
+      "image": "engagement1.png",
+      "showTitle": true
+    }
+  ],
+  "rsvp": {
+    "enabled": true,
+    "deadline": "2027-07-01"
+  },
+  "images": {
+    "opening": "couple-walking.jpeg",
+    "hero": "couple-walking.jpeg",
+    "separators": {
+      "countdown": {
+        "image": "couple-portrait.jpeg",
+        "position": "center 35%"
+      },
+      "story": {
+        "image": "couple-walking.jpeg",
+        "position": "center 60%"
+      },
+      "locations": {
+        "image": "couple-portrait.jpeg",
+        "position": "center 40%"
+      },
+      "gift": {
+        "image": "couple-portrait.jpeg",
+        "position": "center 30%"
+      },
+      "rsvp": {
+        "image": "couple-embrace.jpeg",
+        "position": "center 40%"
+      },
+      "footer": {
+        "image": "couple-portrait.jpeg",
+        "position": "center 25%"
+      }
+    }
+  },
+  "music": {
+    "enabled": true,
+    "file": "wedding-music.mp3",
+    "playOnOpen": true,
+    "loop": true,
+    "volume": 0.5
+  },
+  "verse": {
+    "enabled": true
+  },
+  "invitation": {
+    "layout": "personalized"
+  }
+}
