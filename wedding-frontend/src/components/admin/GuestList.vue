@@ -27,10 +27,10 @@ const props = defineProps({ weddingId: { type: String, required: true } })
 const saving = ref(false)
 
 const search = ref('')
-const selectedStatus = ref(null)
-const selectedInviter = ref(null)
+const selectedStatus = ref('all')
+const selectedInviter = ref('all')
 const inviterOptions = computed(() => [
-  { label: t('admin.guests.allInviters'), value: null },
+  { label: t('admin.guests.allInviters'), value: 'all' },
   { label: t('admin.invitedBy.groom'), value: 'groom' },
   { label: t('admin.invitedBy.bride'), value: 'bride' },
 ])
@@ -179,8 +179,8 @@ const filteredGuests = computed(() => {
       guest.name.toLowerCase().includes(searchValue) ||
       (guest.group || '').toLowerCase().includes(searchValue)
 
-    const matchesStatus = selectedStatus.value === null || guest.status === selectedStatus.value
-    const matchesInviter = selectedInviter.value === null
+    const matchesStatus = selectedStatus.value === 'all' || guest.status === selectedStatus.value
+    const matchesInviter = selectedInviter.value === 'all'
       || guest.invitedBy?.trim().toLowerCase() === selectedInviter.value
 
     return matchesSearch && matchesStatus && matchesInviter
